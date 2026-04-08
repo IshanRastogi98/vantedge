@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Sparkles, ExternalLink } from "lucide-react";
 
-const REPO_URL = "https://github.com/ishanrastogi/vantedge";
+const REPO_URL = "https://github.com/ishanRastogi98/vantedge";
 
 const quickLinks = [
   { label: "Explore Courses", href: "/explore" },
