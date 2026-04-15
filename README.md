@@ -1,14 +1,3 @@
-Got it — you want a **balanced README (2–3 pages equivalent)**:
-✔ Not too long
-✔ Still professional
-✔ Covers architecture, flow, tech stack
-✔ Clean + structured
-
-Here is your **final optimized README.md**:
-
----
-
-````markdown
 # 🚀 VantEdge AI – AI-Powered Learning Platform
 
 ---
@@ -16,7 +5,6 @@ Here is your **final optimized README.md**:
 ## ⚙️ How to Run
 
 ### 1. Open Repository/Folder
-
 
 ### 2. Install Dependencies
 
