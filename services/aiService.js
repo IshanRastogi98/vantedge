@@ -59,7 +59,7 @@ export async function generateChatResponse(messages, mode = "study") {
     }));
     devLog(TAG, "formattedMessages:", formattedMessages);
     const result = await generateText({
-      model: google("gemini-2.5-flash"),
+      model: google("gemini-3-flash-preview"),
       system: systemPrompt,
       messages: formattedMessages,
     });
@@ -97,7 +97,7 @@ Provide:
 Keep it concise, specific, and encouraging. Use markdown formatting.`;
 
     const result = await generateText({
-      model: google("gemini-2.5-flash"),
+      model: google("gemini-3-flash-preview"),
       prompt,
     });
 

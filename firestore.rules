@@ -12,6 +12,10 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
       match /{subcollection}/{docId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
+        // ─── Nested sub-subcollections (e.g. roadmap items & topics) ───
+        match /{nested}/{nestedDocId} {
+          allow read, write: if request.auth != null && request.auth.uid == userId;
+        }
       }
     }
 

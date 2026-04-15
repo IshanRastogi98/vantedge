@@ -121,11 +121,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
+    scroll-behavior: smooth !important;
   }
 }
 
@@ -167,13 +170,29 @@
     background-clip: text;
   }
 
-  .text-easy { color: oklch(0.723 0.219 149.579); }
-  .text-medium { color: oklch(0.795 0.184 86.047); }
-  .text-hard { color: oklch(0.637 0.237 25.331); }
+  .text-easy {
+    color: oklch(0.723 0.219 149.579);
+  }
 
-  .bg-easy { background-color: oklch(0.723 0.219 149.579 / 15%); }
-  .bg-medium { background-color: oklch(0.795 0.184 86.047 / 15%); }
-  .bg-hard { background-color: oklch(0.637 0.237 25.331 / 15%); }
+  .text-medium {
+    color: oklch(0.795 0.184 86.047);
+  }
+
+  .text-hard {
+    color: oklch(0.637 0.237 25.331);
+  }
+
+  .bg-easy {
+    background-color: oklch(0.723 0.219 149.579 / 15%);
+  }
+
+  .bg-medium {
+    background-color: oklch(0.795 0.184 86.047 / 15%);
+  }
+
+  .bg-hard {
+    background-color: oklch(0.637 0.237 25.331 / 15%);
+  }
 
   .scrollbar-thin {
     scrollbar-width: thin;
@@ -197,6 +216,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -211,6 +231,7 @@
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

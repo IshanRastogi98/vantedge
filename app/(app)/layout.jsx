@@ -17,12 +17,14 @@ import {
   Compass,
   Menu,
   X,
+  Map,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [
   { href: "/chat", label: "AI Chat", icon: MessageSquare, isPrimary: true },
   { href: "/courses", label: "Explore Courses", icon: Compass, isPrimary: true },
+  { href: "/roadmap", label: "Roadmap", icon: Map, isPrimary: true },
   { href: "/dsa", label: "DSA Problems", icon: BookOpen },
   { href: "/progress", label: "Progress", icon: BarChart3 },
   { href: "/analytics", label: "Analytics", icon: TrendingUp },
@@ -253,7 +255,7 @@ export default function AppLayout({ children }) {
         </>
       )}
 
-      <main className="flex-1 h-screen overflow-auto md:pt-0 pb-16 md:pb-0">
+      <main className="flex-1 h-screen overflow-y-auto md:pt-0 pb-16 md:pb-0">
         {children}
       </main>
     </div>

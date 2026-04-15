@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Sparkles, Compass, ArrowRight, ArrowLeft, Loader2, LogOut, Menu, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CourseGrid } from "@/components/course-grid";
+import { getCourses } from "@/actions/courses/courseActions";
+import { CourseCard } from "@/components/courses/course-card";
 import { SiteFooter } from "@/components/site-footer";
 import { useAuth } from "@/lib/auth-context";
 
 export default function PublicCoursesPage() {
   const { user, loading, signOut } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [courses, setCourses] = useState([]);
+
+  useEffect(() => {
+    getCourses().then(setCourses);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -127,7 +133,20 @@ export default function PublicCoursesPage() {
             Featured Tracks
           </h2>
         </div>
-        <CourseGrid />
+        {courses.length === 0 ? (
+          <div className="flex justify-center py-20">
+            <Loader2 className="size-8 animate-spin text-primary" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {courses.filter((c) => !c.isComingSoon).map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+            {courses.filter((c) => c.isComingSoon).map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
+        )}
 
         {!user && !loading && (
           <div className="text-center mt-16 pb-8">

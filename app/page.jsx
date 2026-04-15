@@ -174,7 +174,7 @@ export default function LandingPage() {
         <div className="absolute top-3/4 -left-40 w-[500px] h-[500px] rounded-full gradient-primary opacity-[0.025] blur-[100px]" />
       </div>
 
-      <header className="relative z-20 glass-strong sticky top-0 border-b border-border/50">
+      <header className="fixed top-0 backdrop-blur-md left-0 w-full z-50 glass-strong border-b border-border/50">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-12 h-14 md:h-16">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <Sparkles className="size-4 md:size-5 text-primary" />

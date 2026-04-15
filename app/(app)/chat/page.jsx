@@ -121,7 +121,7 @@ export default function ChatPage() {
       const { chatId, aiMessage } = result.data;
       if (!activeChatId) {
         setActiveChatId(chatId);
-        loadChats(); 
+        loadChats();
       }
       setMessages((prev) => [
         ...prev.filter((m) => m.id !== "temp-user"),
@@ -195,7 +195,7 @@ export default function ChatPage() {
       )}
 
       <div className={`
-        absolute inset-y-0 left-0 z-50 bg-background w-72 border-r border-border/50 flex flex-col 
+        absolute inset-y-0 left-0 z-50 overflow-y-auto bg-background w-72 border-r border-border/50 flex flex-col 
         transition-transform duration-300 ease-in-out
         ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}
         lg:relative lg:translate-x-0 lg:flex
@@ -210,7 +210,7 @@ export default function ChatPage() {
           </Button>
         </div>
 
-        <div className="flex-1 overflow-y-auto scrollbar-thin p-2 space-y-1">
+        <div className="flex-1 scrollbar-thin p-2 space-y-1">
           {loadingChats ? (
             <div className="space-y-2 p-2">
               {[...Array(5)].map((_, i) => (
@@ -242,10 +242,10 @@ export default function ChatPage() {
             </div>
           ) : (
             chats.map((chat) => (
-              <div key={chat.id} className="relative flex items-center justify-between gap-2">
+              <div key={chat.id} className="relative flex w-full items-center justify-between">
                 <button
                   onClick={() => selectChat(chat.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all ${activeChatId === chat.id
+                  className={`w-full text-left px-3 py-2.5 max-w-56 rounded-xl text-sm transition-all ${activeChatId === chat.id
                     ? "gradient-primary-soft text-primary border border-primary/20"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
@@ -368,10 +368,17 @@ export default function ChatPage() {
                       }`}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="prose prose-invert prose-sm max-w-none [&_pre]:bg-background/50 [&_pre]:rounded-xl [&_pre]:p-3 [&_code]:text-primary [&_code]:bg-primary/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+                      <div className="prose prose-sm prose-invert max-w-none text-wrap 
+                [&_pre]:bg-background/50 [&_pre]:rounded-xl [&_pre]:p-4 
+                [&_pre]:whitespace-pre-wrap [&_pre]:break-words 
+                [&_code]:text-primary [&_code]:bg-primary/10 
+                [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md 
+                [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>
                           {msg.text}
                         </ReactMarkdown>
+
                       </div>
                     ) : (
                       <p>{msg.text}</p>
