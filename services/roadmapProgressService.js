@@ -1,17 +1,4 @@
-/**
- * @fileoverview Roadmap Progress Service — CLIENT-SIDE ONLY.
- *
- * All Firestore calls are made client-side where Firebase auth is active
- * and security rules correctly see `request.auth.uid`.
- *
- * DO NOT call this from Server Actions or Server Components.
- *
- * Schema:
- *   progress/{userId}/roadmapItems/{itemId}
- *     isCompleted  boolean
- *     completedAt  timestamp | null
- */
-
+// client-side only
 import {
   doc,
   collection,
@@ -23,7 +10,7 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { devLog, devError, serializeData } from "@/utils/helpers";
+import { devLog, devError } from "@/utils/helpers";
 
 const TAG = "[RoadmapProgressService]";
 
@@ -36,13 +23,7 @@ const allItemProgressCol = (userId) =>
 const solvedProblemRef = (userId, itemId) =>
   doc(db, "progress", userId, "solvedProblems", itemId);
 
-/**
- * Returns a map of all completed item IDs → { completedAt }.
- * Called client-side after auth is confirmed.
- *
- * @param {string} userId
- * @returns {Promise<Record<string, { completedAt: string|null }>>}
- */
+// returns { itemId: { completedAt } } map for all completed items
 export async function getUserCompletedItems(userId) {
   devLog(TAG, "getUserCompletedItems", { userId });
   try {
@@ -60,14 +41,7 @@ export async function getUserCompletedItems(userId) {
   }
 }
 
-/**
- * Toggles an item's completion state in Firestore.
- * Also syncs to the global solvedProblems collection.
- *
- * @param {string} userId
- * @param {{ id: string, title: string }} item
- * @returns {{ isCompleted: boolean, completedAt: string|null }}
- */
+// toggle item completion + sync to global solvedProblems
 export async function toggleRoadmapItem(userId, item) {
   devLog(TAG, "toggleRoadmapItem", { userId, itemId: item.id });
   try {
@@ -95,7 +69,7 @@ export async function toggleRoadmapItem(userId, item) {
     }
 
     await batch.commit();
-    devLog(TAG, `Item ${item.id} → isCompleted=${nowCompleted}`);
+    devLog(TAG, `item ${item.id} → isCompleted=${nowCompleted}`);
     return {
       isCompleted: nowCompleted,
       completedAt: nowCompleted ? new Date().toISOString() : null,

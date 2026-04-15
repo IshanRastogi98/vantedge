@@ -2,17 +2,7 @@
 
 import { cn } from "@/lib/utils";
 
-/**
- * RoadmapProgressBar
- *
- * Shows overall completion + per-topic breakdown bars.
- *
- * @param {{
- *   roadmap: { title: string, totalProblems: number, completedProblems: number, completionPercentage: number },
- *   topics: Array<{ id: string, topicName: string, total: number, completed: number, completionPercentage: number }>,
- *   expanded?: boolean
- * }} props
- */
+
 export function RoadmapProgressBar({ roadmap, topics = [], expanded = false }) {
   if (!roadmap) return null;
 
@@ -74,7 +64,7 @@ export function RoadmapProgressBar({ roadmap, topics = [], expanded = false }) {
         </div>
       </div>
 
-      {/* ── Per-topic bars ───────────────────────────────────────────────── */}
+      {/* Per-topic bars */}
       {expanded && topics.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {topics
@@ -100,8 +90,8 @@ export function RoadmapProgressBar({ roadmap, topics = [], expanded = false }) {
                       topic.completionPercentage === 100
                         ? "bg-emerald-500"
                         : topic.completionPercentage >= 50
-                        ? "bg-amber-400"
-                        : "gradient-primary"
+                          ? "bg-amber-400"
+                          : "gradient-primary"
                     )}
                     style={{
                       width: `${Math.max(topic.completionPercentage, topic.completionPercentage > 0 ? 4 : 0)}%`,

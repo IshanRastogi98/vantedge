@@ -22,16 +22,7 @@ const FILTER_TABS = [
   { key: "completed", label: "Completed" },
 ];
 
-/**
- * RoadmapChecklist
- *
- * Topic-grouped checklist with:
- *  - Live search across all problem titles
- *  - Accordion expand/collapse per topic (all collapsed by default)
- *  - Auto-expand matching topics when searching
- *  - Completion filters
- *  - Optimistic checkbox toggles
- */
+
 export function RoadmapChecklist({
   groupedItems,
   items,
@@ -45,7 +36,7 @@ export function RoadmapChecklist({
   const [search, setSearch] = useState("");
   const [openTopics, setOpenTopics] = useState(new Set());
 
-  // ── Search filtering ──────────────────────────────────────────────────────
+  // Search filtering
   const searchedGroups = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return groupedItems;
@@ -66,7 +57,7 @@ export function RoadmapChecklist({
     }
   }, [search, searchedGroups.length]);
 
-  // ── Accordion helpers ─────────────────────────────────────────────────────
+  // Accordion helpers
   const toggleTopic = useCallback((topicId) => {
     setOpenTopics((prev) => {
       const next = new Set(prev);
@@ -138,8 +129,8 @@ export function RoadmapChecklist({
               tab.key === "all"
                 ? items.length
                 : tab.key === "completed"
-                ? completedCount
-                : incompleteCount;
+                  ? completedCount
+                  : incompleteCount;
             return (
               <button
                 key={tab.key}
@@ -195,10 +186,10 @@ export function RoadmapChecklist({
             {search.trim()
               ? `No problems found matching "${search}"`
               : filter === "completed"
-              ? "No completed problems yet — start checking them off!"
-              : filter === "incomplete"
-              ? "All problems are completed 🎉"
-              : "No problems in this roadmap."}
+                ? "No completed problems yet — start checking them off!"
+                : filter === "incomplete"
+                  ? "All problems are completed 🎉"
+                  : "No problems in this roadmap."}
           </p>
           {search.trim() && (
             <button

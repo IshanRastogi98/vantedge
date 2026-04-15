@@ -6,13 +6,6 @@ import { createResponse, devLog, devError } from "@/utils/helpers";
 
 const TAG = "[toggleRoadmapItem]";
 
-/**
- * Server Action — toggles an item completion state.
- * Validates that itemId exists in the static roadmap (prevents phantom writes).
- *
- * @param {string} userId
- * @param {string} itemId
- */
 export async function toggleRoadmapItemAction(userId, itemId) {
   devLog(TAG, "Input:", { userId, itemId });
   try {

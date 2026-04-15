@@ -8,35 +8,25 @@ import {
 } from "@/services/roadmapProgressService";
 import { toast } from "sonner";
 
-/**
- * useRoadmapItems
- *
- * Two-phase load:
- *   Phase 1 (server action) → static roadmap items from lib/data/roadmapData.js
- *   Phase 2 (client-side Firestore) → user's completion state from progress/{userId}/roadmapItems
- *
- * Firestore calls run client-side where Firebase auth is active.
- *
- * @param {string | undefined} userId
- */
+// two-phase load:
+//   1. server action → static items (no auth needed)
+//   2. client firestore → user completion state (auth active in browser)
 export function useRoadmapItems(userId) {
-  const [staticItems, setStaticItems] = useState([]); // from server action
-  const [staticTopics, setStaticTopics] = useState({}); // from server action
-  const [completedMap, setCompletedMap] = useState({}); // from Firestore client-side
+  const [staticItems, setStaticItems] = useState([]);
+  const [staticTopics, setStaticTopics] = useState({});
+  const [completedMap, setCompletedMap] = useState({});
   const [roadmapMeta, setRoadmapMeta] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState("all");
   const [toggling, setToggling] = useState(new Set());
 
-  // ── Two-phase load ────────────────────────────────────────────────────────
   const load = useCallback(async () => {
     if (!userId) return;
     setLoading(true);
     setError(null);
 
     try {
-      // Phase 1: static items (server action — no Firestore, no auth needed)
       const staticResult = await getStaticRoadmap();
       if (!staticResult.success) throw new Error(staticResult.error);
 
@@ -45,7 +35,6 @@ export function useRoadmapItems(userId) {
       setStaticTopics(topics);
       setRoadmapMeta({ id, title, totalProblems, topicCount });
 
-      // Phase 2: user progress (client-side Firestore — auth is active here)
       const cMap = await getUserCompletedItems(userId);
       setCompletedMap(cMap);
     } catch (err) {
@@ -56,7 +45,7 @@ export function useRoadmapItems(userId) {
     }
   }, [userId]);
 
-  // ── Derived: items merged with completion state ────────────────────────────
+  // merge static items with user's completion state
   const items = useMemo(
     () =>
       staticItems.map((item) => {
@@ -70,7 +59,7 @@ export function useRoadmapItems(userId) {
     [staticItems, completedMap]
   );
 
-  // ── Derived: roadmap stats ─────────────────────────────────────────────────
+  // overall roadmap stats derived from merged items
   const roadmap = useMemo(() => {
     if (!roadmapMeta) return null;
     const completedProblems = items.filter((i) => i.isCompleted).length;
@@ -84,7 +73,7 @@ export function useRoadmapItems(userId) {
     };
   }, [items, roadmapMeta]);
 
-  // ── Derived: per-topic stats ───────────────────────────────────────────────
+  // per-topic completion stats
   const topicStats = useMemo(() => {
     return Object.entries(staticTopics).map(([id, def]) => {
       const topicItems = items.filter((i) => i.topicId === id);
@@ -99,7 +88,7 @@ export function useRoadmapItems(userId) {
     });
   }, [items, staticTopics]);
 
-  // ── Optimistic toggle (client-side Firestore) ─────────────────────────────
+  // optimistic toggle — flips ui immediately, rolls back on failure
   const toggleItem = useCallback(
     async (itemId) => {
       if (toggling.has(itemId)) return;
@@ -109,7 +98,6 @@ export function useRoadmapItems(userId) {
       const wasCompleted = !!completedMap[itemId];
       const nowCompleted = !wasCompleted;
 
-      // 1. Optimistic update to completedMap
       setToggling((s) => new Set([...s, itemId]));
       setCompletedMap((prev) => {
         const next = { ...prev };
@@ -121,11 +109,10 @@ export function useRoadmapItems(userId) {
         return next;
       });
 
-      // 2. Client-side Firestore write (auth is active in browser)
       try {
         await toggleRoadmapItem(userId, { id: item.id, title: item.title });
       } catch {
-        // Rollback
+        // rollback on failure
         setCompletedMap((prev) => {
           const next = { ...prev };
           if (wasCompleted) {
@@ -147,13 +134,13 @@ export function useRoadmapItems(userId) {
     [userId, staticItems, completedMap, toggling]
   );
 
-  // ── Filter + grouping ─────────────────────────────────────────────────────
   const displayItems = useMemo(() => {
     if (filter === "completed") return items.filter((i) => i.isCompleted);
     if (filter === "incomplete") return items.filter((i) => !i.isCompleted);
     return items;
   }, [items, filter]);
 
+  // group displayItems by topic for the accordion
   const groupedItems = useMemo(() => {
     const groups = {};
     for (const item of displayItems) {
