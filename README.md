@@ -4,7 +4,7 @@
 
 ## ⚙️ How to Run
 
-### 1. Open Repository/Folder
+### 1. Open Repository/Folder in terminal
 
 ### 2. Install Dependencies
 
@@ -12,13 +12,21 @@
 npm install
 ```
 
-### 3. Setup Environment Variables
+### 3. Setup Environment Variables(optional)
 
-Create `.env` file:
+Create `.env.local` file:
 
 ```env
-VITE_FIREBASE_API_KEY=your_key
-VITE_FIREBASE_PROJECT_ID=your_project_id
+# 🔥 Firebase Config
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+
+# 🤖 Gemini (Vercel AI SDK)
+GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_key
 ```
 
 ### 4. Run Project
@@ -73,14 +81,15 @@ User → Frontend → AI → Backend → Firestore → Response
 
 ### 🔹 Frontend
 
-- React + Vite
-- Tailwind CSS
-- Redux Toolkit
+- Next.js 16 (App Router)
+- React 19
+- Tailwind CSS v4
+- shadcn/ui components
 
 **Role:**
 
 - UI rendering
-- State management
+- Server & client components
 - User interaction
 
 ---
@@ -131,12 +140,12 @@ User → Frontend → AI → Backend → Firestore → Response
 
 ## 📊 Tech Stack
 
-| Layer      | Technology              |
-| ---------- | ----------------------- |
-| Frontend   | React + Vite + Tailwind |
-| State Mgmt | Redux Toolkit           |
-| Backend    | Firebase                |
-| Database   | Firestore               |
-| AI         | LLM APIs                |
+| Layer    | Technology                       |
+| -------- | -------------------------------- |
+| Frontend | Next.js 16 + React 19 + Tailwind |
+| UI       | shadcn/ui + lucide-react         |
+| Backend  | Firebase Auth + Firestore        |
+| Database | Firestore                        |
+| AI       | Gemini (Vercel AI SDK)           |
 
 ---
